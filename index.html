@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Horse - Let's Get You On The Road</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #888;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #333;
+        }
+
+        /* Page 1 - Hero */
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        #page1 {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23333" width="1200" height="800"/><text x="600" y="400" font-size="48" fill="%23666" text-anchor="middle">Yellow Sports Car</text></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            text-align: left;
+            color: white;
+            padding: 0 50px;
+        }
+
+        .hero-title {
+            font-size: 80px;
+            font-weight: bold;
+            color: #d4a574;
+            text-transform: uppercase;
+            line-height: 1.2;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            background: #d4a574;
+            color: #000;
+            padding: 20px 60px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #c49464;
+        }
+
+        /* Page 2 - Iron Horse */
+        #page2 {
+            background: linear-gradient(to right, #a67c52 0%, #a67c52 50%, #1a1a1a 50%, #1a1a1a 100%);
+            padding: 50px;
+        }
+
+        .page2-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .page2-left h1 {
+            font-size: 80px;
+            color: #d4a574;
+            opacity: 0.7;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+        }
+
+        .car-image {
+            width: 100%;
+            height: 400px;
+            background: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 18px;
+        }
+
+        .keys-image {
+            width: 100%;
+            height: 350px;
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .page2-right p {
+            color: #333;
+            font-size: 28px;
+            line-height: 1.6;
+        }
+
+        /* Page 3 - Current Offers */
+        #page3 {
+            background: linear-gradient(to right, #b8906d 0%, #b8906d 65%, transparent 65%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><rect fill="%23000" width="800" height="800"/><text x="400" y="400" font-size="32" fill="%23333" text-anchor="middle">Car Interior</text></svg>');
+            background-size: cover;
+            background-position: center right;
+            padding: 50px;
+        }
+
+        .page3-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page3-content h1 {
+            font-size: 80px;
+            color: #d4a574;
+            opacity: 0.6;
+            text-transform: uppercase;
+            margin-bottom: 80px;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px 100px;
+            max-width: 800px;
+        }
+
+        .offer-item {
+            color: white;
+        }
+
+        .offer-number {
+            font-size: 80px;
+            font-weight: bold;
+            color: white;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .offer-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .offer-description {
+            font-size: 20px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        /* Page 4 - Client Stories */
+        #page4 {
+            background: #8b6f47;
+            padding: 50px;
+        }
+
+        .page4-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page4-content h1 {
+            font-size: 80px;
+            color: #d4a574;
+            opacity: 0.8;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+        }
+
+        .testimonial {
+            color: white;
+        }
+
+        .testimonial h3 {
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        .testimonial p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #1a1a1a;
+        }
+
+        /* Page 5 - Contact */
+        #page5 {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23111" width="1200" height="800"/><text x="600" y="400" font-size="32" fill="%23333" text-anchor="middle">Showroom</text></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 50px;
+        }
+
+        .page5-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page5-content h1 {
+            font-size: 80px;
+            color: #d4a574;
+            text-transform: uppercase;
+            margin-bottom: 80px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            color: white;
+        }
+
+        .contact-item {
+            margin-bottom: 60px;
+        }
+
+        .contact-label {
+            font-size: 28px;
+            color: #d4a574;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            font-size: 24px;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 60px;
+            }
+            
+            .page2-content,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #page3 {
+                background: #b8906d;
+            }
+
+            .offers-grid,
+            .testimonials {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 40px;
+            }
+
+            .page2-left h1,
+            .page3-content h1,
+            .page4-content h1,
+            .page5-content h1 {
+                font-size: 50px;
+            }
+
+            .offer-number {
+                font-size: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#page1" class="active">Page 1</a>
+        <a href="#page2">Page 2</a>
+        <a href="#page3">Page 3</a>
+        <a href="#page4">Page 4</a>
+        <a href="#page5">Page 5</a>
+    </nav>
+
+    <!-- Page 1: Hero -->
+    <section id="page1" class="page">
+        <div class="hero-content">
+            <h1 class="hero-title">LET'S GET YOU<br>ON THE ROAD</h1>
+            <a href="#page2" class="cta-button">CLICK HERE</a>
+        </div>
+    </section>
+
+    <!-- Page 2: Iron Horse -->
+    <section id="page2" class="page">
+        <div class="page2-content">
+            <div class="page2-left">
+                <h1>IRON HORSE</h1>
+                <div class="car-image">
+<img src="https://monochrome-watches.com/app/uploads/2024/10/2024-Ferrari-F80-Featured.jpg" height="50%" width="100%">
+                </div>
+            </div>
+            <div class="page2-right">
+                <div class="keys-image">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyywify0beiMaC7YeT9Zp4jG4BOTaLlE8xww&s" height="50%" width="100%">
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 3: Current Offers -->
+    <section id="page3" class="page">
+        <div class="page3-content">
+            <h1>CURRENT OFFERS</h1>
+            <div class="offers-grid">
+                <div class="offer-item">
+                    <div class="offer-number">1</div>
+                    <h3 class="offer-title">Brand New Models</h3>
+                    <p class="offer-description">Browse and buy the brand's best available models</p>
+                </div>
+                <div class="offer-item">
+                    <div class="offer-number">2</div>
+                    <h3 class="offer-title">Full Service</h3>
+                    <p class="offer-description">Car repair and maintenance available 24/7</p>
+                </div>
+                <div class="offer-item">
+                    <div class="offer-number">3</div>
+                    <h3 class="offer-title">Pre-owned Vehicles</h3>
+                    <p class="offer-description">Certified pre-owned Micharlet cars for every budget</p>
+                </div>
+                <div class="offer-item">
+                    <div class="offer-number">4</div>
+                    <h3 class="offer-title">Custom Details</h3>
+                    <p class="offer-description">Elevate your ride with custom-made upgrades</p>
+                </div>
+            </div>
+        </div>
+    </section><s></s>
+
+    <!-- Page 4: Client Stories -->
+    <section id="page4" class="page">
+        <div class="page4-content">
+            <h1>CLIENT STORIES</h1>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <h3>Matthew Pace</h3>
+                    <p>My car badly needed repair so early in the morning and Micharlet Auto came thru at 4:30 am! Talk about excellent customer service!</p>
+                </div>
+                <div class="testimonial">
+                    <h3>Casper Zoltan</h3>
+                    <p>The brand new models available at the showroom made it hard for me to choose—they were all so good and I wanted them all.</p>
+                </div>
+                <div class="testimonial">
+                    <h3>Tom Gyllenhaal</h3>
+                    <p>Micharlet Auto has assisted me from start to finish. They listened to what I needed and suggested models based on my budget.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 5: Contact -->
+    <section id="page5" class="page">
+        <div class="page5-content">
+            <h1>GET IN TOUCH</h1>
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-item">
+                        <div class="contact-label">Mailing Address</div>
+                        <div class="contact-info">wady elrayan street baghous</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">Phone Number</div>
+                        <div class="contact-info">(123) 456 7890</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="contact-item">
+                        <div class="contact-label">Email Address</div>
+                        <div class="contact-info">hello@ironhorse.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">Socials</div>
+                        <div class="contact-info">@ironhorse</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+                
+                // Update active link
+                document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Update active nav on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('.page').forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
